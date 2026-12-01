@@ -62,9 +62,9 @@ def ev(b,sd):
    elif p==2:mat+=130;pos+=KING[s]
    elif p==3:mat-=100;pos-=MAN[31-s]
    else:mat-=130;pos-=KING[31-s]
- t=mat*(24-n);sc=mat+pos+(t//96 if t>=0 else-((-t)//96))
+ sc=mat+pos+int(mat*(24-n)/96)
  return sc if sd==0 else-sc
-INF=10**9;MATE=100000;N=[0];LIM=[20000];TT={}
+INF=10**9;MATE=100000;N=[0];LIM=[3200];TT={}
 class Abort(Exception):pass
 def bump():
  N[0]+=1
@@ -108,9 +108,9 @@ def choose(pos,legal):
  if len(legal)==1:return legal[0]
  mvs,cap=gen(b,sd);cand=[mv for mv in mvs if name(mv)in legal]
  if not cand:return legal[0]
- LIM[0]=36000 if sum(map(bool,b))<=10 else 20000;best=cand[0]
+ n=sum(map(bool,b));LIM[0]=8000 if n<11 else 4500 if n<17 else 3200;best=cand[0];TT.clear()
  for d in range(1,25):
-  N[0]=0;TT.clear();cur=None;bs=-INF;a=-INF
+  N[0]=0;cur=None;bs=-INF;a=-INF
   try:
    for mv in order(b,cand,cap,best):
     sc=-ab(apply(b,mv),1-sd,d-1,-INF,-a,1)if cur else-ab(apply(b,mv),1-sd,d-1,-INF,INF,1)
